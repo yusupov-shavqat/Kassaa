@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><title>Game Club Kassa Pro</title>
+<meta name="claude:search" content="Game club kassiri uchun professional kassa dasturi. Xonalar bo’yicha kompyuter vaqti (pauza, 10 talikda 1 kompyuter tekin), qidiruvli tovarlar menyusi, tezkor savdo, chegirma, kunlik hisobot va sozlamalar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f4f8;--cd:#fff;--tx:#14171c;--mu:#6b7280;--ac:#6d28d9;--ok:#16a34a;--bd:#e5e7eb;--rd:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--cd:#1a1d24;--tx:#f1f3f6;--mu:#9aa3b2;--bd:#2a2f3a}}
+:root[data-theme="dark"]{--bg:#0f1115;--cd:#1a1d24;--tx:#f1f3f6;--mu:#9aa3b2;--bd:#2a2f3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,sans-serif;padding:10px;max-width:1100px;margin:auto}
+.tabs{display:flex;gap:6px;margin-bottom:10px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}.tabs button{flex:1}
+button{font:inherit;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:9px;padding:9px 12px;cursor:pointer}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.g{background:var(--ok);color:#fff;border-color:var(--ok)}button.r{color:var(--rd)}
+input,select{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px}.cd.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}.cd.ps{border-color:#f59e0b}
+.row{display:flex;gap:6px;margin-top:8px}.row>*{flex:1}.mu{color:var(--mu);font-size:13px}
+.big{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}.ln{display:flex;justify-content:space-between;font-size:14px;margin-top:4px;gap:8px}
+.tot{border-top:1px solid var(--bd);margin-top:8px;padding-top:8px;font-weight:700;font-size:18px}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}.nums button{padding:11px 0;font-weight:600}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:5}.md.show{display:flex}
+.sh{background:var(--bg);width:100%;max-width:680px;max-height:90%;overflow:auto;border-radius:16px 16px 0 0;padding:14px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:8px 0}.chips button{white-space:nowrap;padding:6px 12px}.chips .p{font-weight:600}
+.it{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}.it .n{flex:1}.it b{min-width:26px;text-align:center}.it button{padding:6px 14px;font-size:18px}
+.e{font-size:22px}.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}.st .cd b{font-size:20px;display:block}
+.scr{max-width:440px;margin:24px auto;display:none}.scr input{margin-top:8px}.err{color:var(--rd);font-size:14px;margin-top:8px;min-height:18px}.si{display:grid;grid-template-columns:1fr 1fr 90px 40px;gap:6px;margin-bottom:6px}
+
+html:root{--bg:#07060f;--cd:rgba(20,16,40,.72);--tx:#eef0ff;--mu:#9a9fc8;--bd:rgba(139,92,246,.28);--ac:#8b5cf6;background:#07060f}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(circle at 20% 20%,rgba(139,92,246,.38),transparent 40%),radial-gradient(circle at 80% 70%,rgba(34,211,238,.26),transparent 40%),radial-gradient(circle at 60% 10%,rgba(244,114,182,.22),transparent 35%);animation:dr 14s ease-in-out infinite alternate}
+@keyframes dr{to{transform:translate(4%,3%) scale(1.12)}}
+#win{position:fixed;inset:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));grid-auto-rows:30px;gap:10px;padding:10px;z-index:-1;pointer-events:none;overflow:hidden}
+#win i{background:var(--c);border-radius:4px;opacity:.04;animation:fl linear infinite}
+@keyframes fl{0%,44%,100%{opacity:.04;box-shadow:none}50%{opacity:.75;box-shadow:0 0 16px var(--c)}58%{opacity:.12}64%{opacity:.5;box-shadow:0 0 10px var(--c)}72%{opacity:.05}}
+.cd{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.cd.on{box-shadow:0 0 18px rgba(139,92,246,.45)}.cd.ps{box-shadow:0 0 16px rgba(245,158,11,.4)}
+button{background:rgba(255,255,255,.06)}
+button.p{background:linear-gradient(135deg,#8b5cf6,#22d3ee);border:0;color:#fff;box-shadow:0 0 14px rgba(139,92,246,.5)}
+button.g{box-shadow:0 0 14px rgba(22,163,74,.45)}
+input,select{background:rgba(255,255,255,.07)}input:focus{outline:0;border-color:#22d3ee;box-shadow:0 0 12px rgba(34,211,238,.55)}
+.big{color:#67e8f9;text-shadow:0 0 12px rgba(34,211,238,.6)}
+#lg{margin:0 auto;min-height:92vh;flex-direction:column;justify-content:center}
+#lg .cd{padding:28px 24px;border-radius:22px;border:1px solid rgba(139,92,246,.7);background:rgba(14,11,30,.8);box-shadow:0 0 30px rgba(139,92,246,.4),0 0 90px rgba(34,211,238,.15);animation:gl 3s ease-in-out infinite alternate}
+@keyframes gl{to{box-shadow:0 0 46px rgba(244,114,182,.5),0 0 120px rgba(34,211,238,.28);border-color:rgba(34,211,238,.8)}}
+.logo{font-size:36px;font-weight:800;letter-spacing:4px;text-align:center;background:linear-gradient(90deg,#a78bfa,#22d3ee,#f472b6,#a78bfa);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lg 6s linear infinite;filter:drop-shadow(0 0 12px rgba(139,92,246,.8))}
+@keyframes lg{to{background-position:300% 0}}
+#lg button.p{width:100%;padding:14px;font-weight:700;letter-spacing:1px}
+</style></head><body>
+<div id="win"></div>
+<div id="lg" class="scr"><div class="cd"><div class="logo">GAME CLUB</div><div class="mu" style="text-align:center;margin-bottom:8px">🎮 Kassa tizimiga kirish</div><input id="lu" placeholder="Login" autocapitalize="off" autocomplete="username"><input id="lp" type="password" placeholder="Parol" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()"><div class="err" id="le"></div><div class="row"><button class="p" onclick="login()">Kirish</button></div></div></div>
+<div id="ad" class="scr" style="max-width:700px"><div class="ln"><h2 style="margin:0">👑 Admin panel</h2><button onclick="auth.signOut()">Chiqish</button></div>
+<div class="cd" style="margin-top:10px"><b>Yangi klub qo’shish</b><input id="cn" placeholder="Klub nomi"><input id="cl" placeholder="Login (lotin harf/raqam)" autocapitalize="off"><input id="cp" type="text" placeholder="Parol (kamida 6 belgi)"><div class="err" id="cm"></div><div class="row"><button class="p" onclick="addClub()">+ Klub yaratish</button></div></div>
+<div class="cd" style="margin-top:10px"><b>Klublar ro’yxati</b><div id="cls" class="mu" style="margin-top:6px">Yuklanmoqda...</div></div></div>
+<div id="app" style="display:none"><div class="tabs"><button id="t_r" onclick="go('r')">🖥 Xonalar</button><button id="t_h" onclick="go('h')">📊 Hisobot</button><button id="t_s" onclick="go('s')">⚙️ Sozlamalar</button><button id="t_x" onclick="back()">Chiqish</button></div>
+<div id="v"></div></div>
+<div id="md" class="md" onclick="if(event.target===this)cm()"><div class="sh" id="sh"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const K="kassa3",D=[["Flash Energy",12000,"Energetik","⚡"],["Gorilla Energy",12000,"Energetik","🦍"],["Jaguar Energy",12000,"Energetik","🐆"],["Iste Tea",9000,"Ichimlik","🧊"],["Montello Refresh",9000,"Ichimlik","🥤"],["Cola 0.5",8000,"Ichimlik","🥤"],["Fanta 0.5",8000,"Ichimlik","🍊"],["Suv 0.5",3000,"Ichimlik","💧"],["MacCoffee Cappuccino",3000,"Kofe/Choy","☕"],["Ditorino Cappuccino",4000,"Kofe/Choy","☕"],["Café Phở",3000,"Kofe/Choy","☕"],["Form Coffee",3000,"Kofe/Choy","☕"],["Tora Bika Cappuccino",3000,"Kofe/Choy","☕"],["Choy",4000,"Kofe/Choy","🍵"],["Oreo",12000,"Shirinlik","🍪"],["Wow",5000,"Shirinlik","🍬"],["Popkorn",15000,"Gazak","🍿"],["Cheers Nachos",20000,"Gazak","🌮"],["Kungaboqar",8000,"Gazak","🌻"],["Chips",12000,"Gazak","🥔"]];
+let S,V="r",cur=0,fc="Hammasi",fq="",P={},UID=null,RO=false;
+const $=i=>document.getElementById(i);
+const CFG={apiKey:"AIzaSyC6kpPWsR-PCES-vResIRNlHBa4Et_gJrw",authDomain:"club-39391.firebaseapp.com",databaseURL:"https://club-39391-default-rtdb.firebaseio.com",projectId:"club-39391",storageBucket:"club-39391.firebasestorage.app",messagingSenderId:"486758512747",appId:"1:486758512747:web:98ced553293e4c527cd92e"};
+const ADM="apex@kassa.app";
+const mk=()=>({sz:0,t0:0,pt:0,pa:0,ord:{}});
+const defS=()=>({rate:11000,free:10,round:500,rooms:5,nid:20,items:D.map((x,i)=>({id:i,n:x[0],p:x[1],c:x[2],e:x[3]})),st:[],q:{ord:{}},h:[]});
+function norm(d){d=d||defS();d.items=d.items||[];d.st=d.st||[];d.h=d.h||[];d.q=d.q||{};d.q.ord=d.q.ord||{};d.st.forEach(r=>r.ord=r.ord||{});d.h.forEach(x=>x.it=x.it||{});while(d.st.length<d.rooms)d.st.push(mk());return d}
+S=norm(defS());
+let db,auth;
+const save=()=>{if(RO||!UID)return;try{db.ref("data/"+UID).set(S)}catch(e){}};
+const fm=n=>Math.round(n).toLocaleString("ru-RU")+" so’m";
+const R=i=>i<0?S.q:S.st[i],IT=k=>S.items.find(x=>x.id==k);
+const paid=z=>z>=S.free?z-1:z;
+const el=r=>r.sz?(r.pa||Date.now())-r.t0-r.pt:0;
+const tc=r=>r.sz?Math.round(paid(r.sz)*S.rate*el(r)/3600000/S.round)*S.round:0;
+const ic=r=>Object.keys(r.ord).reduce((s,k)=>s+(IT(k)?IT(k).p*r.ord[k]:0),0);
+const tm=ms=>{let s=Math.floor(ms/1000);return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>(x<10?"0":"")+x).join(":")};
+const ol=r=>Object.keys(r.ord).filter(k=>r.ord[k]&&IT(k)).map(k=>`<div class="ln mu"><span>${IT(k).e} ${IT(k).n} × ${r.ord[k]}</span><span>${fm(IT(k).p*r.ord[k])}</span></div>`).join("");
+const ds=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};let RD=ds(Date.now());
+let PR="d";const L={d:"Kunlik",w:"Haftalik",m:"Oylik",y:"Yillik"};
+function sd(v){if(v){RD=v;render()}}
+function sp(v){PR=v;render()}
+function rng(){const a=new Date(RD+"T00:00:00");let b=new Date(a);
+ if(PR=="d")b.setDate(b.getDate()+1);
+ else if(PR=="w"){a.setDate(a.getDate()-(a.getDay()+6)%7);b=new Date(a);b.setDate(b.getDate()+7)}
+ else if(PR=="m"){a.setDate(1);b=new Date(a);b.setMonth(b.getMonth()+1)}
+ else{a.setMonth(0,1);b=new Date(a);b.setFullYear(b.getFullYear()+1)}
+ return[a,b]}
+const fd=d=>ds(d).split("-").reverse().join(".");
+function lbl(){const r=rng(),e=new Date(r[1]-86400000);return PR=="d"?fd(r[0]):PR=="y"?""+r[0].getFullYear():fd(r[0])+" — "+fd(e)}
+function sh(n){const d=new Date(RD+"T12:00:00");if(PR=="d")d.setDate(d.getDate()+n);else if(PR=="w")d.setDate(d.getDate()+7*n);else if(PR=="m"){d.setDate(1);d.setMonth(d.getMonth()+n)}else d.setFullYear(d.getFullYear()+n);RD=ds(d);render()}
+function inr(){const r=rng();return S.h.filter(x=>x.t>=r[0]&&x.t<r[1])}
+function grp(H){const g={};H.forEach(x=>{const k=PR=="y"?ds(x.t).slice(0,7):ds(x.t);g[k]=g[k]||{n:0,c:0,i:0,d:0,tot:0};["c","i","d","tot"].forEach(f=>g[k][f]+=x[f]);g[k].n++});return Object.keys(g).sort().map(k=>[k,g[k]])}
+function go(v){V=v;render()}
+function render(){["r","h","s"].forEach(x=>document.getElementById("t_"+x).className=x==V?"p":"");["r","s"].forEach(x=>$("t_"+x).style.display=RO?"none":"");$("t_x").textContent=RO?"← Klublar":"Chiqish";
+ document.getElementById("v").innerHTML=V=="r"?vr():V=="h"?vh():vs()}
+function vr(){let h='<div class="grid">';
+ S.st.slice(0,S.rooms).forEach((r,i)=>{
+  if(!r.sz){h+=`<div class="cd"><b>Xona ${i+1}</b> <span class="mu">— bo’sh</span><div class="mu" style="margin-top:6px">Nechta kompyuter? (bosing)</div><div class="nums">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="p" onclick="st(${i},${n})">${n}</button>`).join("")}</div></div>`;return}
+  h+=`<div class="cd ${r.pa?"ps":"on"}"><div class="ln"><b>Xona ${i+1}</b><span class="mu">${r.sz} ta kompyuter${r.sz>=S.free?" · 1 tekin":""}</span></div><div class="big" data-t="${i}">${tm(el(r))}</div><div class="mu">${r.pa?"⏸ Pauzada":"Boshlandi: "+new Date(r.t0).toTimeString().slice(0,5)}</div>
+  <div class="ln"><span>Kompyuter (${paid(r.sz)} ta)</span><span data-c="${i}">${fm(tc(r))}</span></div><div class="ln"><span>Tovarlar</span><span>${fm(ic(r))}</span></div>${ol(r)}
+  <div class="ln tot"><span>Jami</span><span data-j="${i}">${fm(tc(r)+ic(r))}</span></div>
+  <div class="row"><button onclick="om(${i})">+ Tovar</button><button onclick="ps(${i})">${r.pa?"▶ Davom":"⏸ Pauza"}</button></div><div class="row"><button class="g" onclick="pay(${i})">Hisobni yopish</button></div></div>`});
+ const q=S.q;h+=`<div class="cd"><b>🛒 Tezkor savdo</b> <span class="mu">— xonasiz</span>${ol(q)}<div class="ln tot"><span>Jami</span><span>${fm(ic(q))}</span></div><div class="row"><button onclick="om(-1)">+ Tovar</button><button class="g" onclick="pay(-1)">To’lov</button></div></div></div>`;return h}
+function st(i,n){S.st[i]={sz:n,t0:Date.now(),pt:0,pa:0,ord:{}};save();render()}
+function ps(i){const r=S.st[i];if(r.pa){r.pt+=Date.now()-r.pa;r.pa=0}else r.pa=Date.now();save();render()}
+setInterval(()=>{if(V!="r")return;S.st.slice(0,S.rooms).forEach((r,i)=>{if(!r.sz)return;const q=s=>document.querySelector(`[data-${s}="${i}"]`);q("t").textContent=tm(el(r));q("c").textContent=fm(tc(r));q("j").textContent=fm(tc(r)+ic(r))})},1000);
+function om(i){cur=i;fc="Hammasi";fq="";const cats=["Hammasi",...new Set(S.items.map(x=>x.c))];
+ document.getElementById("sh").innerHTML=`<div class="ln"><b>${i<0?"Tezkor savdo":"Xona "+(i+1)} — tovarlar</b><button class="p" onclick="cm()">Tayyor</button></div><input placeholder="🔍 Qidirish..." oninput="fq=this.value.toLowerCase();dl()" style="margin-top:8px"><div class="chips">${cats.map(c=>`<button data-c="${c}" onclick="fc=this.dataset.c;dl()">${c}</button>`).join("")}</div><div id="il"></div><div class="ln tot"><span>Tovarlar jami</span><span id="it">0</span></div>`;
+ document.getElementById("md").classList.add("show");dl()}
+function dl(){const r=R(cur);document.querySelectorAll(".chips button").forEach(b=>b.className=b.dataset.c==fc?"p":"");
+ document.getElementById("il").innerHTML=S.items.filter(x=>(fc=="Hammasi"||x.c==fc)&&x.n.toLowerCase().includes(fq)).map(x=>`<div class="it"><span class="e">${x.e}</span><span class="n">${x.n}<div class="mu">${fm(x.p)}</div></span><button onclick="ch(${x.id},-1)">−</button><b>${r.ord[x.id]||0}</b><button onclick="ch(${x.id},1)">+</button></div>`).join("")||'<div class="mu">Topilmadi</div>';
+ document.getElementById("it").textContent=fm(ic(r))}
+function ch(k,d){const r=R(cur);r.ord[k]=Math.max(0,(r.ord[k]||0)+d);save();dl()}
+function cm(){document.getElementById("md").classList.remove("show");render()}
+function pay(i){const r=R(i);cur=i;P={t:tc(r),i:ic(r),ms:el(r)};
+ document.getElementById("sh").innerHTML=`<b>${i<0?"Tezkor savdo":"Xona "+(i+1)} — yakuniy hisob</b>${i<0?"":`<div class="ln"><span>Vaqt</span><span>${tm(P.ms)}</span></div><div class="ln"><span>Kompyuter (${paid(r.sz)} ta × ${fm(S.rate)}/soat)</span><span>${fm(P.t)}</span></div>`}<div class="ln"><span>Tovarlar</span><span>${fm(P.i)}</span></div>${ol(r)}<div class="mu" style="margin-top:8px">Chegirma (so’m)</div><input id="dc" type="number" min="0" placeholder="0" oninput="up()"><div class="ln tot"><span>TO’LOV</span><span id="tt">${fm(P.t+P.i)}</span></div><div class="row"><button onclick="cm()">Bekor</button><button class="g" onclick="ok()">To’landi ✓</button></div>`;
+ document.getElementById("md").classList.add("show")}
+const dv=()=>Math.max(0,+document.getElementById("dc").value||0);
+function up(){document.getElementById("tt").textContent=fm(Math.max(0,P.t+P.i-dv()))}
+function ok(){const r=R(cur),d=dv(),it={};Object.keys(r.ord).forEach(k=>{if(r.ord[k]&&IT(k))it[IT(k).n]=r.ord[k]});
+ S.h.push({t:Date.now(),w:cur<0?"Tezkor savdo":"Xona "+(cur+1),z:r.sz||0,ms:P.ms,c:P.t,i:P.i,d:d,tot:Math.max(0,P.t+P.i-d),it:it});
+ if(cur<0)S.q={ord:{}};else S.st[cur]=mk();save();cm()}
+function vh(){const H=inr().reverse(),a=f=>H.reduce((s,x)=>s+x[f],0),ag={};
+ H.forEach(x=>Object.keys(x.it).forEach(k=>ag[k]=(ag[k]||0)+x.it[k]));
+ const G=PR=="d"?[]:grp(H).reverse(),fk=k=>k.split("-").reverse().join(".");
+ return`<div class="chips" style="margin:0 0 8px">${Object.keys(L).map(k=>`<button class="${k==PR?"p":""}" style="flex:1" onclick="sp('${k}')">${L[k]}</button>`).join("")}</div>
+ <div class="row" style="margin:0 0 8px"><button onclick="sh(-1)">◀</button><input type="date" value="${RD}" max="${ds(Date.now())}" onchange="sd(this.value)" style="flex:3"><button onclick="sh(1)">▶</button><button onclick="RD=ds(Date.now());render()">Bugun</button></div>
+ <div style="margin-bottom:8px"><b>${L[PR]} hisobot:</b> <span class="mu">${lbl()}</span></div>
+ <div class="st"><div class="cd"><span class="mu">Tushum</span><b>${fm(a("tot"))}</b></div><div class="cd"><span class="mu">Kompyuter</span><b>${fm(a("c"))}</b></div><div class="cd"><span class="mu">Tovarlar</span><b>${fm(a("i"))}</b></div><div class="cd"><span class="mu">Chegirma</span><b>${fm(a("d"))}</b></div><div class="cd"><span class="mu">Cheklar soni</span><b>${H.length}</b></div></div>
+ <div class="cd"><b>Sotilgan tovarlar</b><div class="mu" style="margin-top:6px">${Object.keys(ag).map(k=>k+" × "+ag[k]).join(" · ")||"Hali yo’q"}</div></div>
+ ${G.length?`<div class="cd" style="margin-top:10px"><b>${PR=="y"?"Oylar":"Kunlar"} bo’yicha</b>${G.map(g=>`<div class="ln" style="border-bottom:1px solid var(--bd);padding:6px 0"><span>${fk(g[0])} · ${g[1].n} chek</span><b>${fm(g[1].tot)}</b></div>`).join("")}</div>`:""}
+ ${PR=="d"?`<div class="cd" style="margin-top:10px"><b>Cheklar (${H.length})</b>${H.map(x=>`<div class="ln" style="border-bottom:1px solid var(--bd);padding:6px 0"><span>${new Date(x.t).toTimeString().slice(0,5)} · ${x.w}${x.z?" · "+x.z+" ta · "+tm(x.ms):""}</span><b>${fm(x.tot)}</b></div>`).join("")||'<div class="mu">Hali chek yo’q</div>'}</div>`:""}
+ <div class="row"><button class="g" onclick="xl()">📥 Excelga yuklab olish</button></div><div class="mu" id="xm" style="margin-top:6px"></div>`}
+async function xl(){const m=document.getElementById("xm");
+ if(!window.XLSX){m.textContent="Excel kutubxonasi yuklanmadi";return}
+ let dl=null;try{dl=await window.claude.use("downloads")}catch(e){}
+ if(!dl)dl={save:async o=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([o.data]));a.download=o.filename;document.body.appendChild(a);a.click();a.remove()}};
+ const H=inr(),ag={},sum=f=>H.reduce((s,x)=>s+x[f],0),fk=k=>k.split("-").reverse().join(".");
+ H.forEach(x=>Object.keys(x.it).forEach(k=>ag[k]=(ag[k]||0)+x.it[k]));
+ const hm=x=>new Date(x).toTimeString().slice(0,5);
+ const sm=[["Hisobot turi",L[PR]],["Davr",lbl()],["Cheklar soni",H.length],["Kompyuter",sum("c")],["Tovarlar",sum("i")],["Chegirma",sum("d")],["Jami tushum",sum("tot")]];
+ const ch=[["Sana","Vaqt","Xona","Kompyuter soni","Davomiyligi","Kompyuter (so’m)","Tovarlar (so’m)","Chegirma (so’m)","To’lov (so’m)","Tovarlar"]].concat(H.map(x=>[fk(ds(x.t)),hm(x.t),x.w,x.z||"",x.z?tm(x.ms):"",x.c,x.i,x.d,x.tot,Object.keys(x.it).map(k=>k+" × "+x.it[k]).join(", ")]));
+ ch.push(["JAMI","","","","",sum("c"),sum("i"),sum("d"),sum("tot"),""]);
+ const tv=[["Tovar","Soni"]].concat(Object.keys(ag).map(k=>[k,ag[k]]));
+ const sh_=[["Xulosa",sm]];
+ if(PR!="d")sh_.push([PR=="y"?"Oylar":"Kunlar",[[PR=="y"?"Oy":"Kun","Cheklar","Kompyuter","Tovarlar","Chegirma","Tushum"]].concat(grp(H).map(g=>[fk(g[0]),g[1].n,g[1].c,g[1].i,g[1].d,g[1].tot]))]);
+ sh_.push(["Cheklar",ch],["Tovarlar",tv]);
+ const wb=XLSX.utils.book_new();
+ sh_.forEach(a=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a[1]),a[0]));
+ const d=XLSX.write(wb,{type:"array",bookType:"xlsx"});
+ try{await dl.save({filename:"hisobot-"+L[PR].toLowerCase()+"-"+RD+".xlsx",data:d});m.textContent="✓ Tayyor"}catch(e){m.textContent=e.code=="declined"?"Bekor qilindi":"Saqlab bo’lmadi"}}
+function vs(){return`<div class="cd"><b>Umumiy</b><div class="mu" style="margin:6px 0">1 soat 1 kompyuter narxi (so’m)</div><input type="number" value="${S.rate}" onchange="S.rate=+this.value||0;save()"><div class="mu" style="margin:6px 0">Nechta kompyuterdan boshlab 1 tasi tekin</div><input type="number" value="${S.free}" onchange="S.free=Math.max(1,+this.value||10);save()"><div class="mu" style="margin:6px 0">Yaxlitlash (so’m)</div><input type="number" value="${S.round}" onchange="S.round=Math.max(1,+this.value||1);save()"><div class="mu" style="margin:6px 0">Xonalar soni</div><input type="number" min="1" max="20" value="${S.rooms}" onchange="S.rooms=Math.max(1,Math.min(20,+this.value||1));while(S.st.length<S.rooms)S.st.push(mk());save()"></div>
+ <div class="cd" style="margin-top:10px"><b>Tovarlar</b><div class="mu" style="margin:6px 0">Nomi · Narxi · Bo’lim · O’chirish</div>${S.items.map(x=>`<div class="si"><input value="${x.n}" onchange="IT(${x.id}).n=this.value;save()"><input type="number" value="${x.p}" onchange="IT(${x.id}).p=+this.value||0;save()"><input value="${x.c}" onchange="IT(${x.id}).c=this.value;save()"><button class="r" onclick="di(${x.id})">✕</button></div>`).join("")}<button class="p" style="width:100%" onclick="ai()">+ Yangi tovar</button></div>`}
+function ai(){S.items.push({id:S.nid++,n:"Yangi tovar",p:0,c:"Boshqa",e:"🛍"});save();render()}
+function di(k){S.items=S.items.filter(x=>x.id!=k);save();render()}
+(function(){const w=$("win"),c=["#8b5cf6","#22d3ee","#f472b6","#facc15","#34d399"];for(let i=0;i<220;i++){const d=document.createElement("i");d.style.cssText="--c:"+c[Math.floor(Math.random()*5)]+";animation-duration:"+(3+Math.random()*7)+"s;animation-delay:-"+(Math.random()*9)+"s";w.appendChild(d)}})();
+const sc=w=>{$("lg").style.display=w=="l"?"flex":"none";$("ad").style.display=w=="a"?"block":"none";$("app").style.display=w=="m"?"block":"none"};
+const em=l=>l+"@kassa.app",okL=l=>/^[a-z0-9._-]{3,30}$/.test(l);
+async function login(){const l=$("lu").value.trim().toLowerCase(),p=$("lp").value,e=$("le");e.textContent="";
+ if(!okL(l)||p.length<6){e.textContent="Login yoki parol noto’g’ri";return}
+ try{await auth.signInWithEmailAndPassword(em(l),p)}catch(x){
+  if(l=="apex"&&p=="Apex2027"){try{await auth.createUserWithEmailAndPassword(em(l),p);return}catch(y){e.textContent="Xato: "+(y.code||y.message);return}}
+  e.textContent="Login yoki parol xato ("+(x.code||"")+")"}}
+function back(){if(RO){RO=false;S=norm(defS());sc("a");loadClubs()}else auth.signOut()}
+async function loadClubs(){const v=(await db.ref("clubs").once("value")).val()||{},k=Object.keys(v);
+ $("cls").innerHTML=k.map(u=>`<div class="ln" style="border-bottom:1px solid var(--bd);padding:8px 0;align-items:center"><button style="flex:1;text-align:left" onclick="openClub('${u}')"><b>${v[u].name}</b> <span class="mu">· ${v[u].login}${v[u].off?" · BLOKLANGAN":""}</span></button><button onclick="tg('${u}',${!v[u].off})">${v[u].off?"Ochish":"Bloklash"}</button></div>`).join("")||"Hali klub yo’q"}
+async function tg(u,o){await db.ref("clubs/"+u+"/off").set(o);loadClubs()}
+async function openClub(u){S=norm((await db.ref("data/"+u).once("value")).val());RO=true;V="h";sc("m");render()}
+async function addClub(){const n=$("cn").value.trim(),l=$("cl").value.trim().toLowerCase(),p=$("cp").value,m=$("cm");m.textContent="";
+ if(!n||!okL(l)||p.length<6){m.textContent="Nom, login (3+ lotin harf/raqam) va parol (6+) kerak";return}
+ try{const sec=firebase.apps.find(a=>a.name=="sec")||firebase.initializeApp(CFG,"sec");
+  const c=await sec.auth().createUserWithEmailAndPassword(em(l),p);
+  await db.ref("clubs/"+c.user.uid).set({name:n,login:l,t:Date.now(),off:false});await sec.auth().signOut();
+  $("cn").value=$("cl").value=$("cp").value="";m.style.color="var(--ok)";m.textContent="✓ Klub yaratildi";loadClubs()}
+ catch(x){m.style.color="var(--rd)";m.textContent=x.code=="auth/email-already-in-use"?"Bu login band":"Xato: "+(x.code||x.message)}}
+if(typeof firebase=="undefined"){sc("l");$("le").textContent="Firebase yuklanmadi. Faylni emas, hosting havolasini (https://...) brauzerda oching."}
+else if(CFG.apiKey.indexOf("YOUR")==0){sc("l");$("le").textContent="Firebase sozlanmagan: CFG ni to’ldiring"}
+else{firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.database();sc("l");
+ auth.onAuthStateChanged(async u=>{RO=false;UID=null;if(!u){S=norm(defS());sc("l");return}
+  if(u.email==ADM){sc("a");loadClubs();return}
+  try{const c=(await db.ref("clubs/"+u.uid).once("value")).val();
+   if(c&&c.off){await auth.signOut();$("le").textContent="Bu klub bloklangan";return}
+   S=norm((await db.ref("data/"+u.uid).once("value")).val());UID=u.uid;V="r";sc("m");render()}
+  catch(x){await auth.signOut();$("le").textContent="Ulanishda xato"}})}
+</script></body></html>
